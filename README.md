@@ -62,6 +62,6 @@ cargo test --locked --all-targets
 cargo run --locked -- --config packaging/fluxpro.toml --read-once
 ```
 
-The project uses Rust 1.100 and the 2024 edition. CI builds and smoke-tests the Arch package and uploads it as a workflow artifact. Push an annotated `vX.Y.Z` tag matching the package version to publish the tested package on GitHub Releases. The tag message becomes the release notes.
+The project uses Rust 1.100 and the 2024 edition. CI builds and smoke-tests the Arch package and uploads it as a workflow artifact. Push an annotated `vX.Y.Z.tc` tag matching the package version to publish the tested package on GitHub Releases. The tag message becomes the release notes.
 
 USB packet format documented by [Nish Tahir](https://nishtahir.com/building-an-ubuntu-service-for-my-antec-flux-display/).
