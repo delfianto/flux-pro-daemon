@@ -1,5 +1,3 @@
-# fluxpro 0.1.1-1
-
 Initial proper Arch Linux package release.
 
 ## Install
