@@ -5,6 +5,7 @@ pkgbase = fluxpro
 	url = https://github.com/delfianto/flux-pro-daemon
 	install = fluxpro.install
 	arch = x86_64
+	groups = tc
 	license = MIT
 	makedepends = cargo
 	depends = glibc

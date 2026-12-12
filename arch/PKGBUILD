@@ -7,6 +7,7 @@ pkgdesc='Configurable temperature daemon for the Antec Flux Pro case display'
 arch=('x86_64')
 url='https://github.com/delfianto/flux-pro-daemon'
 license=('MIT')
+groups=('tc')
 depends=('glibc' 'libgcc' 'systemd')
 makedepends=('cargo')
 optdepends=('nvidia-utils: NVIDIA GPU temperature monitoring through NVML')
