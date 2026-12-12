@@ -1,7 +1,7 @@
 pkgbase = fluxpro
 	pkgdesc = Configurable temperature daemon for the Antec Flux Pro case display
-	pkgver = 0.1.0.tc
-	pkgrel = 2
+	pkgver = 0.1.1
+	pkgrel = 1
 	url = https://github.com/delfianto/flux-pro-daemon
 	install = fluxpro.install
 	arch = x86_64
@@ -12,8 +12,8 @@ pkgbase = fluxpro
 	depends = libgcc
 	depends = systemd
 	optdepends = nvidia-utils: NVIDIA GPU temperature monitoring through NVML
-	provides = antec-flux-pro-daemon=0.1.0.tc-2
-	provides = flux-pro-daemon=0.1.0.tc-2
+	provides = antec-flux-pro-daemon=0.1.1-1
+	provides = flux-pro-daemon=0.1.1-1
 	conflicts = antec-flux-pro-daemon
 	conflicts = flux-pro-daemon
 	options = !debug

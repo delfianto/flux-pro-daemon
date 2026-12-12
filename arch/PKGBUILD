@@ -1,8 +1,8 @@
 # Maintainer: delfianto
 # Use build.sh to stage and checksum the source archive from this checkout.
 pkgname=fluxpro
-pkgver=0.1.0.tc
-pkgrel=2
+pkgver=0.1.1
+pkgrel=1
 pkgdesc='Configurable temperature daemon for the Antec Flux Pro case display'
 arch=('x86_64')
 url='https://github.com/delfianto/flux-pro-daemon'
