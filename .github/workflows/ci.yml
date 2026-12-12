@@ -43,23 +43,23 @@ jobs:
         run: |
           useradd --create-home builder
           chown -R builder:builder "$GITHUB_WORKSPACE"
-          runuser -u builder -- packaging/arch/build.sh --cleanbuild --noconfirm
-          namcap packaging/arch/PKGBUILD dist/*.pkg.tar.zst | tee "$RUNNER_TEMP/namcap.log"
+          runuser -u builder -- arch/build.sh --cleanbuild --noconfirm
+          namcap arch/PKGBUILD arch/*.pkg.tar.zst | tee "$RUNNER_TEMP/namcap.log"
           if grep -q ' E: ' "$RUNNER_TEMP/namcap.log"; then exit 1; fi
       - name: Verify the installed package
         shell: bash
         run: |
-          pacman -U --noconfirm dist/*.pkg.tar.zst
+          pacman -U --noconfirm arch/*.pkg.tar.zst
           fluxpro --check-config
           udevadm verify /usr/lib/udev/rules.d/70-fluxpro.rules
           systemd-analyze verify /usr/lib/systemd/system/fluxpro.service
           printf '\n# config preservation test\n' >> /etc/fluxpro.toml
-          pacman -U --noconfirm dist/*.pkg.tar.zst
+          pacman -U --noconfirm arch/*.pkg.tar.zst
           grep -Fx '# config preservation test' /etc/fluxpro.toml
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: arch-linux-x86_64
-          path: dist/*.pkg.tar.zst
+          path: arch/*.pkg.tar.zst
           if-no-files-found: error
 
   release:
@@ -77,7 +77,7 @@ jobs:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: arch-linux-x86_64
-          path: dist
+          path: arch
       - name: Publish the Arch package
         shell: bash
         env:
@@ -85,7 +85,7 @@ jobs:
           RELEASE_TAG: ${{ github.ref_name }}
         run: |
           shopt -s failglob
-          packages=(dist/fluxpro-"${RELEASE_TAG#v}"-*-x86_64.pkg.tar.zst)
+          packages=(arch/fluxpro-"${RELEASE_TAG#v}"-*-x86_64.pkg.tar.zst)
           test "${#packages[@]}" -eq 1
           package=${packages[0]}
 

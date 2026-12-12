@@ -7,10 +7,10 @@ A Linux service for the Antec Flux Pro's USB temperature display (`2022:0522`). 
 Download the x86_64 package from [GitHub Releases](https://github.com/delfianto/flux-pro-daemon/releases/latest) and install it with `pacman -U`. To build and install from this checkout, run
 
 ```sh
-packaging/arch/build.sh -si
+arch/build.sh -si
 ```
 
-The build script stages a checksummed source archive and puts the package in `dist/`. The package preserves edits to `/etc/fluxpro.toml` across upgrades. Arch's systemd hooks create the service's USB access group and reload systemd and udev. The package's own hook restarts an already-running service after those hooks.
+The build script stages a checksummed source archive and puts the package in `arch/`. The package preserves edits to `/etc/fluxpro.toml` across upgrades. Arch's systemd hooks create the service's USB access group and reload systemd and udev. The package's own hook restarts an already-running service after those hooks.
 
 If you have `antec-flux-pro-daemon` or `flux-pro-daemon` installed, save your settings from `/etc/fluxprod.toml` or `/etc/antec-flux-pro-daemon/config.toml` before installing. Stop and disable `antec-flux-pro-daemon.service` if it is in use. Accept pacman's prompt to remove the old package, then copy your settings into `/etc/fluxpro.toml`.
 

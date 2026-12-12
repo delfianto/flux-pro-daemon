@@ -23,5 +23,9 @@ rustc-ice-*.txt
 #  option (not recommended) you can uncomment the following to ignore the entire idea folder.
 #.idea/
 
-# Arch package output
-/dist/
+# Local makepkg outputs (run from arch/)
+/arch/pkg/
+/arch/src/
+/arch/*.pkg.tar.*
+/arch/*.tar.gz
+/arch/*.log
