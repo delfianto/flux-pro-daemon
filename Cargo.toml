@@ -2,7 +2,7 @@
 name = "fluxpro"
 version = "0.1.0"
 edition = "2024"
-rust-version = "1.100"
+rust-version = "1.100.1"
 description = "Configurable Linux temperature daemon for the Antec Flux Pro case display"
 license = "MIT"
 repository = "https://github.com/delfianto/flux-pro-daemon"
