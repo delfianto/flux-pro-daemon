@@ -12,10 +12,6 @@ pkgbase = fluxpro
 	depends = libgcc
 	depends = systemd
 	optdepends = nvidia-utils: NVIDIA GPU temperature monitoring through NVML
-	provides = antec-flux-pro-daemon=0.1.1-1
-	provides = flux-pro-daemon=0.1.1-1
-	conflicts = antec-flux-pro-daemon
-	conflicts = flux-pro-daemon
 	options = !debug
 	backup = etc/fluxpro.toml
 	source = fluxpro-source.tar.gz

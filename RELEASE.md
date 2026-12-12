@@ -27,7 +27,6 @@ IgnoreGroup = tc
 
 - Registers the `fluxpro` systemd service and udev rule for the Antec Flux Pro display.
 - Preserves local edits to `/etc/fluxpro.toml` across upgrades.
-- Replaces the old `antec-flux-pro-daemon` / `flux-pro-daemon` packages; pacman prompts to remove them.
 
 ## Notes
 

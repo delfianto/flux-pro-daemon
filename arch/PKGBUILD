@@ -11,8 +11,6 @@ groups=('tc')
 depends=('glibc' 'libgcc' 'systemd')
 makedepends=('cargo')
 optdepends=('nvidia-utils: NVIDIA GPU temperature monitoring through NVML')
-provides=("antec-flux-pro-daemon=$pkgver-$pkgrel" "flux-pro-daemon=$pkgver-$pkgrel")
-conflicts=('antec-flux-pro-daemon' 'flux-pro-daemon')
 backup=("etc/$pkgname.toml")
 install="$pkgname.install"
 options=('!debug')
