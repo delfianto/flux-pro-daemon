@@ -44,22 +44,22 @@ jobs:
           useradd --create-home builder
           chown -R builder:builder "$GITHUB_WORKSPACE"
           runuser -u builder -- arch/build.sh --cleanbuild --noconfirm
-          namcap arch/PKGBUILD arch/*.pkg.tar.zst | tee "$RUNNER_TEMP/namcap.log"
+          namcap arch/PKGBUILD arch/pkg/*.pkg.tar.zst | tee "$RUNNER_TEMP/namcap.log"
           if grep -q ' E: ' "$RUNNER_TEMP/namcap.log"; then exit 1; fi
       - name: Verify the installed package
         shell: bash
         run: |
-          pacman -U --noconfirm arch/*.pkg.tar.zst
+          pacman -U --noconfirm arch/pkg/*.pkg.tar.zst
           fluxpro --check-config
           udevadm verify /usr/lib/udev/rules.d/70-fluxpro.rules
           systemd-analyze verify /usr/lib/systemd/system/fluxpro.service
           printf '\n# config preservation test\n' >> /etc/fluxpro.toml
-          pacman -U --noconfirm arch/*.pkg.tar.zst
+          pacman -U --noconfirm arch/pkg/*.pkg.tar.zst
           grep -Fx '# config preservation test' /etc/fluxpro.toml
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: arch-linux-x86_64
-          path: arch/*.pkg.tar.zst
+          path: arch/pkg/*.pkg.tar.zst
           if-no-files-found: error
 
   release:

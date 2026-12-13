@@ -12,5 +12,6 @@ tar -czf "$recipe/$archive" --exclude=arch -C "$repo" \
     Cargo.toml Cargo.lock rust-toolchain.toml LICENSE src tests packaging
 
 cd -- "$recipe"
-export PKGDEST="${PKGDEST:-$recipe}"
+export PKGDEST="${PKGDEST:-$recipe/pkg}"
+mkdir -p -- "$PKGDEST"
 makepkg "$@"

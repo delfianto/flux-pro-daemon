@@ -14,6 +14,9 @@ optdepends=('nvidia-utils: NVIDIA GPU temperature monitoring through NVML')
 backup=("etc/$pkgname.toml")
 install="$pkgname.install"
 options=('!debug')
+PKGDEST="$startdir/pkg"
+SRCDEST="$startdir/src"
+BUILDDIR="$startdir/src/build"
 source=("$pkgname-source.tar.gz")
 sha256sums=('SKIP')
 
@@ -22,6 +25,7 @@ prepare() {
 }
 
 build() {
+    mkdir -p "$startdir/pkg"
     export CARGO_TARGET_DIR="$srcdir/target"
     cargo build --frozen --release --target "$CARCH-unknown-linux-gnu"
 }
