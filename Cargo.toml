@@ -18,3 +18,12 @@ toml = "1.2.2"
 
 [dev-dependencies]
 tempfile = "3.27.0"
+
+[profile.fast]
+inherits = "release"
+opt-level = 2
+lto = "off"
+codegen-units = 16
+incremental = true
+debug = 0
+strip = "none"
