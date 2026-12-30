@@ -74,11 +74,22 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
+      - name: Check for a locally staged Arch release
+        id: release-source
+        shell: bash
+        run: |
+          subject=$(git tag --list "$GITHUB_REF_NAME" --format='%(contents:subject)')
+          if [[ "$subject" == "Arch packages staged locally" ]]; then
+            echo "local=true" >> "$GITHUB_OUTPUT"
+          fi
+
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        if: steps.release-source.outputs.local != 'true'
         with:
           name: arch-linux-x86_64
           path: arch
       - name: Publish the Arch package
+        if: steps.release-source.outputs.local != 'true'
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}

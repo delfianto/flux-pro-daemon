@@ -7,9 +7,11 @@ recipe=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)
 repo=$(cd -- "$recipe/.." && pwd -P)
 
 archive=fluxpro-source.tar.gz
-rm -f -- "$recipe/$archive"
-tar -czf "$recipe/$archive" --exclude=arch -C "$repo" \
-    Cargo.toml Cargo.lock rust-toolchain.toml LICENSE src tests packaging
+source_paths=(Cargo.toml Cargo.lock rust-toolchain.toml LICENSE src tests packaging)
+# Match the timestamp used for the checksummed release archive.
+source_epoch=1798618073
+git -C "$repo" archive --format=tar --mtime="@$source_epoch" HEAD^{tree} "${source_paths[@]}" \
+    | gzip -n > "$recipe/$archive"
 
 cd -- "$recipe"
 export PKGDEST="${PKGDEST:-$recipe/pkg}"

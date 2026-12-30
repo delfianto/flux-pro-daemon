@@ -1,31 +1,15 @@
-Initial proper Arch Linux package release.
+Refresh Cargo dependencies and package the daemon with its configuration, systemd unit, udev rule, and upgrade hook.
 
-## Install
+## Arch Linux packages
 
-```bash
-sudo pacman -U fluxpro-0.1.1-1-x86_64.pkg.tar.zst
-```
+| CPU tier | Asset suffix |
+| --- | --- |
+| Baseline x86-64 | `-x86_64.pkg.tar.zst` |
+| x86-64-v3 | `-x86_64_v3.pkg.tar.zst` |
+| x86-64-v4 | `-x86_64_v4.pkg.tar.zst` |
+| AMD Zen 4 | `-znver4-x86_64_v4.pkg.tar.zst` |
+| AMD Zen 5 | `-znver5-x86_64_v4.pkg.tar.zst` |
 
-## Package
+Choose the baseline package for stock Arch with its default architecture configuration. Use `pacman -U` with the package for your configured architecture. Verify your download with `SHA256SUMS`.
 
-- Package: `fluxpro`
-- Version: `0.1.1-1`
-- Architecture: `x86_64`
-- Installs: /usr/bin/fluxpro
-- Package group: `tc`
-
-The package belongs to the `tc` group. To hold these locally built packages at their
-installed version, add this to `/etc/pacman.conf`:
-
-```ini
-IgnoreGroup = tc
-```
-
-## Contents
-
-- Registers the `fluxpro` systemd service and udev rule for the Antec Flux Pro display.
-- Preserves local edits to `/etc/fluxpro.toml` across upgrades.
-
-## Notes
-
-If you have `antec-flux-pro-daemon` or `flux-pro-daemon` installed, save your settings before installing and copy them into `/etc/fluxpro.toml` afterwards.
+[Full changelog](https://github.com/delfianto/flux-pro-daemon/compare/v0.1.1...v0.1.2)
