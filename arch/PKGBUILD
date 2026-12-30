@@ -1,7 +1,7 @@
 # Maintainer: delfianto
 # Use build.sh to stage and checksum the source archive from this checkout.
 pkgname=fluxpro
-pkgver=0.1.1
+pkgver=0.1.2
 pkgrel=1
 pkgdesc='Configurable temperature daemon for the Antec Flux Pro case display'
 arch=('x86_64')
@@ -18,7 +18,7 @@ PKGDEST="$startdir/pkg"
 SRCDEST="$startdir/src"
 BUILDDIR="$startdir/src/build"
 source=("$pkgname-source.tar.gz")
-sha256sums=('SKIP')
+sha256sums=('5677501b4aebb893cb2b0c40634230cc7abd3594ff4e39e22680146db6086f45')
 
 prepare() {
     cargo fetch --locked --target "$CARCH-unknown-linux-gnu"
