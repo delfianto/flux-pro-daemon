@@ -15,5 +15,7 @@ git -C "$repo" archive --format=tar --mtime="@$source_epoch" HEAD^{tree} "${sour
 
 cd -- "$recipe"
 export PKGDEST="${PKGDEST:-$recipe/pkg}"
+export SRCDEST="${SRCDEST:-$recipe/src}"
+export BUILDDIR="${BUILDDIR:-$recipe/src/build}"
 mkdir -p -- "$PKGDEST"
 makepkg "$@"
